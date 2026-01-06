@@ -1,0 +1,138 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система контроля микрочастиц</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Система контроля микрочастиц</h1>
+            <div class="auth-controls">
+                {% if username %}
+                    <a href="/profile" class="profile-link">Профиль</a>
+                {% else %}
+                    <a href="/login" class="login-link">Вход</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% if username %}
+                <!-- Управление временем -->
+                <div class="time-controls">
+                    <label for="time-range">Период данных:</label>
+                    <select id="time-range">
+                        <option value="1m">1 минута</option>
+                        <option value="5m">5 минут</option>
+                        <option value="15m">15 минут</option>
+                        <option value="1h" selected>1 час</option>
+                        <option value="6h">6 часов</option>
+                        <option value="1d">1 день</option>
+                        <option value="7d">7 дней</option>
+                    </select>
+                </div>
+
+                <!-- Графики -->
+                <div class="chart-container">
+                    <h2>PM1.0 (≤1.0 мкм)</h2>
+                    <canvas id="chart-pm1"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>PM2.5 (≤2.5 мкм)</h2>
+                    <canvas id="chart-pm25"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>PM10 (≤10 мкм)</h2>
+                    <canvas id="chart-pm10"></canvas>
+                </div>
+
+                <script>
+                    console.log("🔍 JS запущен");
+                    let currentRange = '1h';
+                    let chartPM1, chartPM25, chartPM10;
+
+                    // Инициализация графиков
+                    function initCharts() {
+                        const ctx1 = document.getElementById('chart-pm1').getContext('2d');
+                        const ctx2 = document.getElementById('chart-pm25').getContext('2d');
+                        const ctx3 = document.getElementById('chart-pm10').getContext('2d');
+
+                        chartPM1 = new Chart(ctx1, { type: 'line', data: getEmptyData(), options: getChartOptions('PM1.0') });
+                        chartPM25 = new Chart(ctx2, { type: 'line', data: getEmptyData(), options: getChartOptions('PM2.5') });
+                        chartPM10 = new Chart(ctx3, { type: 'line', data: getEmptyData(), options: getChartOptions('PM10') });
+                    }
+
+                    function getEmptyData() {
+                        return { labels: [], datasets: [{ data: [], borderColor: '#3399ff', tension: 0.3, fill: false }] };
+                    }
+
+                    function getChartOptions(label) {
+                        return {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                x: { type: 'time', time: { tooltipFormat: 'HH:mm:ss' } },
+                                y: { beginAtZero: true, title: { display: true, text: 'мкг/м³' } }
+                            },
+                            plugins: { legend: { display: false }, title: { display: true, text: label } }
+                        };
+                    }
+
+                    // Загрузка данных
+                    async function loadData() {
+                        try {
+                            const response = await fetch(`/api/sensor-data?range=${currentRange}`);
+                            const data = await response.json();
+
+                            const labels = data.map(d => new Date(d.time));
+                            const pm1Data = data.map(d => d.pm1);
+                            const pm25Data = data.map(d => d.pm25);
+                            const pm10Data = data.map(d => d.pm10);
+
+                            chartPM1.data.labels = labels;
+                            chartPM1.data.datasets[0].data = pm1Data;
+                            chartPM1.update();
+
+                            chartPM25.data.labels = labels;
+                            chartPM25.data.datasets[0].data = pm25Data;
+                            chartPM25.update();
+
+                            chartPM10.data.labels = labels;
+                            chartPM10.data.datasets[0].data = pm10Data;
+                            chartPM10.update();
+                        } catch (e) {
+                            console.error("Ошибка загрузки данных:", e);
+                        }
+                    }
+
+                    // Обработчик выбора периода
+                    document.getElementById('time-range').addEventListener('change', (e) => {
+                        currentRange = e.target.value;
+                        loadData();
+                    });
+
+                    // Инициализация и автообновление
+                    document.addEventListener('DOMContentLoaded', () => {
+                        initCharts();
+                        loadData();
+                        setInterval(loadData, 10000);
+                    });
+                </script>
+            {% else %}
+                <div class="guest-message">
+                    <p>Пожалуйста, <a href="/login">войдите в систему</a>, чтобы увидеть данные.</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

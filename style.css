@@ -1,0 +1,326 @@
+/* Общие настройки */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #2c3e50;
+}
+
+/* Шапка */
+header {
+    background: linear-gradient(135deg, #66c2ff, #3399ff); /* Голубой градиент */
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.login-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.login-link:hover {
+    background: white;
+    color: #3399ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Основной контент */
+main {
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: #3399ff;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #e6f2ff;
+    padding-bottom: 0.5rem;
+}
+
+.sensors-placeholder {
+    background-color: #f0f9ff;
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    color: #3399ff;
+    border-left: 4px solid #66c2ff;
+}
+
+/* Карточки датчиков */
+.sensor-card {
+    background-color: #fafcff;
+    border: 1px solid #cce6ff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(102, 194, 255, 0.2);
+    transition: transform 0.2s;
+}
+
+.sensor-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(102, 194, 255, 0.3);
+}
+
+.sensor-card h3 {
+    margin-top: 0;
+    color: #3399ff;
+    font-size: 1.3rem;
+}
+
+.chart-placeholder {
+    background-color: #e6f7ff;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #3399ff;
+    font-style: italic;
+    border: 1px dashed #b3daff;
+}
+
+/* Стили для страницы входа */
+.auth-card {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(51, 153, 255, 0.2);
+    border: 1px solid #cce6ff;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #3399ff;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #b3daff;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3399ff;
+    box-shadow: 0 0 0 2px rgba(51, 153, 255, 0.2);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #66c2ff, #3399ff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-login:hover {
+    opacity: 0.9;
+}
+
+.auth-note {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #ffcdd2;
+}
+
+/* Стили для состояния входа */
+.auth-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome {
+    color: white;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+}
+
+.logout-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+}
+
+.logout-link:hover {
+    background: white;
+    color: #3399ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.guest-message {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.guest-message a {
+    color: #3399ff;
+    text-decoration: underline;
+}
+
+/* Стиль для кнопки "Выйти" в профиле */
+.btn-logout {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: #ff6b6b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-logout:hover {
+    background: #ff5252;
+}
+
+.profile-card {
+    max-width: 500px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(51, 153, 255, 0.15);
+    border: 1px solid #e6f2ff;
+}
+
+.profile-card h2 {
+    color: #3399ff;
+    margin-top: 0;
+}
+
+.profile-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+}
+
+.profile-link:hover {
+    background: white;
+    color: #3399ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-delete {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-delete:hover {
+    background: #ff1a1a;
+}
+
+/* Управление временем */
+.time-controls {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.time-controls label {
+    margin-right: 10px;
+    font-weight: 500;
+    color: #3399ff;
+}
+
+.time-controls select {
+    padding: 6px 12px;
+    border: 1px solid #b3daff;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* Графики */
+.chart-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(51, 153, 255, 0.1);
+    margin-bottom: 2rem;
+}
+
+.chart-container canvas {
+    height: 300px !important;
+    width: 100% !important;
+    display: block;
+}

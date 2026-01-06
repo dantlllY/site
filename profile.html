@@ -1,0 +1,40 @@
+<!-- templates/profile.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Система контроля микрочастиц</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        function confirmDelete() {
+            return confirm("Вы уверены, что хотите удалить аккаунт? Это действие нельзя отменить.");
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Система контроля микрочастиц</h1>
+            <div class="auth-controls">
+                <span class="welcome">Привет, {{ username }}!</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="profile-card">
+                <h2>Ваш профиль</h2>
+                <p><strong>Имя пользователя:</strong> {{ username }}</p>
+
+                <a href="/logout" class="btn-logout">Выйти из аккаунта</a>
+
+                <form method="POST" action="/profile/delete" onsubmit="return confirmDelete()">
+                    <button type="submit" class="btn-delete">Удалить аккаунт</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

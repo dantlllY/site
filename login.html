@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Система контроля микрочастиц</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Система контроля микрочастиц</h1>
+            <!-- Ссылка "Вход" скрыта на этой странице, но можно оставить -->
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="auth-card">
+                <h2>Вход в систему</h2>
+                {% if error %}
+                <div class="alert-error">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="/login">
+                    <div class="form-group">
+                        <label for="username">Логин</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Войти</button>
+                </form>
+                <p class="auth-note">Необходимые данные для входа были выданы заранее.</p>
+                <p class="auth-note">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
